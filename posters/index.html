@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151d1a">
+  <meta name="description" content="Галерея рекламных концепций «Договорились». Пять макетов, три жизненные истории и возможность сравнить их в масштабе рекламного щита.">
+  <title>Галерея плакатов · Договорились</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="viewer.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#gallery">К галерее</a>
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="Договорились — к началу страницы">Договорились<span class="period">.</span></a>
+    <div class="topbar-right"><span class="eyebrow">Творческая лаборатория</span><span class="pill"><span class="dot"></span> Концепции · не утверждены</span></div>
+  </header>
+  <main id="top">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-meta"><span class="eyebrow dark">Рекламные истории / серия 01</span><span class="index">Октябрь 2026</span></div>
+      <h1 id="hero-title">А казалось,<br>что <em>договорились…</em></h1>
+      <div class="hero-bottom"><p>Узнаваемые истории о том, как люди слышат одно и то же — и понимают по-разному. Смотрим, что цепляет с первого взгляда.</p><a class="jump" href="#gallery">Смотреть плакаты <span aria-hidden="true">↘</span></a></div>
+    </section>
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow dark">Коллекция</span><h2 id="gallery-title">Знакомо?</h2></div><p>Три рекламных сюжета и два ранних эскиза. Нажмите на макет, чтобы открыть его крупно.</p></div>
+        <p id="gallery-status" role="status">Загружаю плакаты…</p>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+    <section class="manifesto container" aria-labelledby="manifesto-title"><span class="eyebrow dark">Главная мысль</span><h2 id="manifesto-title">Теперь точно <em>договорились!</em></h2><p>Обсудили. Уточнили. Поняли друг друга. Сохранили общую версию.</p><span class="footnote">Рекламная концепция; не обещание гарантированного отсутствия споров.</span></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><span class="wordmark footer-logo">Договорились<span class="period">.</span></span><span>Галерея эскизов · AI-Arbitr</span><span>Без изменений рабочего сервиса</span></div></footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Просмотр рекламного плаката">
+    <div class="viewer-frame">
+      <div class="viewer-top"><div class="viewer-label"><span class="eyebrow">Просмотр плаката</span><strong id="viewer-title"></strong></div><button class="close" type="button" id="close-viewer" aria-label="Закрыть просмотр">✕</button></div>
+      <div class="viewer-content"><button type="button" class="nav nav-prev" id="prev" aria-label="Предыдущий плакат">‹</button><div class="poster-area"><img id="viewer-image" alt=""><div class="distance-mode" id="distance-info" hidden>Условная имитация просмотра с расстояния — не физический тест наружной рекламы.</div></div><button type="button" class="nav nav-next" id="next" aria-label="Следующий плакат">›</button></div>
+      <div class="viewer-bottom"><span id="counter" aria-live="polite"></span><div class="actions"><button type="button" id="fullscreen">На весь экран</button><button type="button" id="distance" aria-pressed="false">Вид из автомобиля</button><a id="original" target="_blank" rel="noopener">Оригинал ↗</a><a id="download" download>Скачать PNG ↓</a></div></div>
+      <p id="viewer-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+</body>
+</html>

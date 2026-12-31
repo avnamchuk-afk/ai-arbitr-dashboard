@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 800" role="img" aria-labelledby="title desc">
+  <title id="title">Договорились — знак экосистемы</title>
+  <desc id="desc">Вертикаль с квадратной почти чёрной точкой и отделённый от неё точный овальный сегмент D</desc>
+  <rect x="10" y="120" width="82" height="660" fill="#55595D"/>
+  <rect x="10" y="20" width="82" height="82" fill="#202225"/>
+  <path d="M 110 20 H 188 C 311 20 410 190 410 400 C 410 610 311 780 188 780 H 110 V 698 H 188 C 264 698 328 565 328 400 C 328 235 264 102 188 102 H 110 Z" fill="#55595D"/>
+</svg>

@@ -1,13 +1,165 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>База знаний Экосистемы добросовестности</title><style>
-:root{color-scheme:light;--ink:#202a33;--muted:#526171;--line:#d9e0e6;--accent:#245b79}*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:var(--ink);font:17px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:980px;margin:32px auto;padding:48px 60px;background:white;border:1px solid var(--line);border-radius:8px}h1{font-size:clamp(28px,4vw,39px);line-height:1.2;letter-spacing:-.025em;margin:0 0 20px}h2{font-size:25px;line-height:1.3;margin:40px 0 18px}h3{font-size:21px}p{margin:0 0 18px}a{color:var(--accent);overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;margin:12px 0 24px}th,td{border:1px solid var(--line);padding:12px;vertical-align:top;text-align:left}th{background:#edf2f5}tr:nth-child(even){background:#f8fafb}.table-wrap{overflow-x:auto}hr{border:0;border-top:1px solid var(--line);margin:32px 0}li{margin:0 0 10px}@media(max-width:700px){main{margin:0;padding:24px 18px;border:0;border-radius:0}table{min-width:560px}body{font-size:16px}}@media print{body{background:white}main{margin:0;border:0;padding:0;max-width:none}h2{break-after:avoid}tr{break-inside:avoid}}
-.article-bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px #202a330a}.article-bar-inner{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}.article-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;line-height:1.35;color:var(--muted)}.article-meta strong{font-weight:650;color:var(--ink)}.article-meta time{font-variant-numeric:tabular-nums}.pdf-button{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;cursor:pointer;background:var(--accent);color:white;border:0;border-radius:6px;padding:9px 14px;font:600 14px/1.3 system-ui,sans-serif}.pdf-button:hover{background:#19465e}.pdf-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:480px){.article-bar-inner{padding:10px 12px;gap:8px}.article-meta{gap:4px 8px;font-size:12px}.pdf-button{padding:9px 10px;font-size:12px}}@media print{@page{size:A4;margin:18mm 16mm}.article-bar{position:static;box-shadow:none;border-bottom:1px solid #ccc;margin-bottom:8mm}.article-bar-inner{padding:0 0 3mm}.pdf-button{display:none!important}.article-meta{font-size:10pt}body{font-size:11pt;line-height:1.5}h1{font-size:21pt}h2{font-size:15pt;margin-top:7mm}h3{font-size:13pt}p{orphans:3;widows:3}table{min-width:0!important;font-size:9pt;table-layout:fixed}th,td{padding:5pt;overflow-wrap:anywhere}.table-wrap{overflow:visible}thead{display:table-header-group}a{color:inherit;text-decoration:underline}}
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Договорённости, электронная подпись, разрешение споров и защита права."><title>База знаний Экосистемы добросовестности</title>
+<style>.knowledge-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  color: #171a20;
+  background: #f7f8fb;
+}
 
-main a{text-decoration:underline;text-underline-offset:2px}
+.knowledge-page * { box-sizing: border-box; }
 
-.back-link{font:600 23px/1 system-ui;text-decoration:none;padding:4px 8px;color:var(--accent)}
-.navlinks{display:flex;justify-content:space-between;gap:12px;margin:40px 0 0;padding-top:16px;border-top:1px solid #ddd}
-main img,main svg{max-width:100%;height:auto}figure{margin:24px 0}figure svg{display:block;margin:auto}figcaption{font-size:.9em;color:#52616a}.draft{color:#53636e;font:500 13px/1.5 system-ui}.toc li{margin:14px 0}.toc .draft{display:block}.print-article+.print-article{break-before:page}.print-article{margin:25px 0}.diagram{max-width:100%;overflow:auto}.diagram svg{min-width:0}.source-list li{margin-bottom:14px} @media print{.back-link,.navlinks,.screen-only{display:none!important}.print-article{margin:0}figure{break-inside:avoid}.diagram{overflow:visible}}
+.knowledge-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgb(19 28 45 / 10%);
+  background: rgb(255 255 255 / 92%);
+  backdrop-filter: blur(16px);
+}
+
+.knowledge-brand { display: inline-flex; align-items: center; gap: 8px; color: #111827; text-decoration: none; }
+.knowledge-brand span { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgb(17 24 39 / 22%); border-radius: 7px; font-weight: 850; }
+.knowledge-brand strong { font-size: 15px; }
+.knowledge-brand i { padding: 2px 6px; border: 1px solid rgb(43 126 110 / 24%); border-radius: 999px; color: #206d61; font-size: 11px; font-style: normal; }
+.knowledge-header nav { display: flex; justify-content: center; gap: 20px; }
+.knowledge-header nav a { color: #4b5565; font-size: 14px; text-decoration: none; }
+.knowledge-start, .knowledge-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 14px; border-radius: 8px; color: white; background: #25457a; font-weight: 700; text-decoration: none; }
+
+.knowledge-hero { width: min(900px, 100%); margin: 0 auto; padding: 72px 18px 42px; text-align: center; }
+.knowledge-hero > svg { color: #25457a; }
+.knowledge-hero > span, .knowledge-category { display: block; margin-top: 10px; color: #25457a; font-size: 13px; font-weight: 800; text-transform: uppercase; }
+.knowledge-hero h1 { margin: 10px 0 14px; font-size: clamp(36px, 7vw, 64px); line-height: 1.02; letter-spacing: 0; }
+.knowledge-hero p { max-width: 700px; margin: 0 auto; color: #566071; font-size: 17px; line-height: 1.55; }
+.knowledge-search { width: min(620px, 100%); min-height: 52px; display: flex; align-items: center; gap: 10px; margin: 30px auto 0; padding: 0 15px; border: 1px solid #d4d9e2; border-radius: 8px; background: white; box-shadow: 0 10px 28px rgb(20 31 49 / 7%); }
+.knowledge-search svg { color: #697386; flex: 0 0 auto; }
+.knowledge-search input { width: 100%; border: 0; outline: 0; color: #171a20; background: transparent; font: inherit; }
+
+.knowledge-catalog { width: min(1120px, 100%); margin: 0 auto; padding: 0 18px 70px; }
+.knowledge-filters { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; scrollbar-width: none; }
+.knowledge-filters button { min-height: 38px; flex: 0 0 auto; padding: 8px 13px; border: 1px solid #d7dce5; border-radius: 8px; color: #455065; background: white; font: inherit; cursor: pointer; }
+.knowledge-filters button.active { border-color: #25457a; color: white; background: #25457a; }
+.knowledge-count { margin: 14px 0; color: #727b8b; font-size: 13px; }
+.knowledge-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.knowledge-card { min-height: 220px; display: flex; flex-direction: column; padding: 20px; border: 1px solid #dce1e9; border-radius: 8px; color: inherit; background: white; text-decoration: none; transition: transform 160ms ease, border-color 160ms ease; }
+.knowledge-card:hover { transform: translateY(-2px); border-color: #8798b5; }
+.knowledge-card > span { color: #25457a; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+.knowledge-card h2 { margin: 14px 0 8px; font-size: 20px; line-height: 1.18; letter-spacing: 0; }
+.knowledge-card p { margin: 0; color: #596375; font-size: 14px; line-height: 1.5; }
+.knowledge-card small { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 18px; color: #727b8b; }
+.knowledge-empty, .knowledge-not-found { padding: 60px 18px; text-align: center; }
 
 
- .kb-list{list-style:none;padding:0}.kb-list li{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.kb-list a{font-weight:650;font-size:19px}.muted{color:var(--muted);font-size:14px}.kb-list p{margin:6px 0}.toc{padding:16px 20px;background:#f4f6f8;border-radius:8px}.action{display:inline-block;background:var(--accent);color:white;padding:10px 18px;border-radius:6px;text-decoration:none}.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:650}nav a{margin-right:12px}section{scroll-margin-top:85px}</style></head><body><header class="article-bar"><div class="article-bar-inner"><div class="article-meta"><a class="back-link" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/ecosystem/" aria-label="Назад к оглавлению">←</a><strong>AI-Arbitr</strong></div><button class="pdf-button" type="button" onclick="window.print()">Скачать PDF</button></div></header><main><h1>Договорённости и защита права</h1><p>Как договориться, оформить условия, разрешить разногласия и защитить свои права.</p><nav><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/landing/">О сервисе</a><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/ecosystem/">Экосистема добросовестности</a><a href="https://ai-arbitr.online/">Начать работу</a></nav><ul class="kb-list"><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/market-contract-self-employed/">Реальная потребность рынка: типовой договор для самозанятого</a><p>Реальный запрос с Профи.ру: нужен не один документ, а договор для каждой новой сделки и сопровождение исполнения.</p><span class="muted">Договоры · 30 октября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/ecosystem-philosophy/">Экосистема добросовестности</a><p>Каталог сервисов и планы развития</p><span class="muted">Экосистема · 24 октября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/contract-lifecycle/">Как выглядит жизненный цикл договора</a><p>От первоначальной договорённости до исполнения, урегулирования разногласий или прекращения обязательств.</p><span class="muted">Экосистема · 13 ноября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/ai-model-status-indicator/">Что означают цвета индикатора нейросети?</a><p>Серый — проверка связи, зелёный — модель доступна, жёлтый — ошибка связи или недоступность модели.</p><span class="muted">Работа с ИИ · 24 октября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/how-contract-generation-works/">Как нейросеть составляет договор в «Договорились»</a><p>От описания сделки обычными словами до проекта условий, который стороны могут изменить и согласовать.</p><span class="muted">Договор · 17 сентября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/contract-balance/">Как проверить, что договор сбалансирован</a><p>Почему в проект не должны попадать скрытые ловушки и как самостоятельно проверить результат.</p><span class="muted">Договор · 17 сентября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/contract-approval/">Как проходит согласование договора</a><p>Что видят первая и вторая стороны и когда проект превращается в финальный договор.</p><span class="muted">Согласование · 17 сентября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/electronic-signature/">Как работает простая электронная подпись</a><p>Что фиксирует сервис и при каких условиях электронное согласие имеет юридическое значение.</p><span class="muted">Подписание · 17 сентября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/legal-force/">Имеет ли договор юридическую силу</a><p>Как подтверждаются согласие сторон, подписание и содержание электронного договора.</p><span class="muted">Право · 17 сентября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/dispute-resolution/">Как нейросеть помогает разобраться в споре</a><p>Как стороны используют договор, историю исполнения и согласованную процедуру разрешения спора.</p><span class="muted">Спор · 17 сентября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/overdue-obligation/">Что происходит при просрочке</a><p>Как учитывать просрочку, ответ другой стороны и условия конкретного договора.</p><span class="muted">Спор · 17 сентября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/final-documents/">Что входит в финальный комплект документов</a><p>Какие документы и сведения формируются после подписания договора.</p><span class="muted">Документы · 17 сентября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/data-security/">Какие данные хранит сервис «Договорились»</a><p>Какие сведения используются при входе, согласовании, подписании и хранении договора.</p><span class="muted">Безопасность · 17 сентября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/free-access/">Для кого бесплатен сервис «Договорились»</a><p>Кому доступен бесплатный базовый сценарий и какие ограничения действуют.</p><span class="muted">Сервис · 20 сентября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/two-independent-services/">Чем отличаются «Договорились» и «Не договорились»</a><p>Два самостоятельных сервиса на общей технологической основе.</p><span class="muted">Экосистема · 29 октября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/rights-service-status/">Что уже умеет «Не договорились»</a><p>Текущее состояние сервиса защиты права.</p><span class="muted">Не договорились · 29 октября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/model-switch-and-context/">Что происходит при переключении нейросети</a><p>YandexGPT, Qwen, сохранённая история и понятная обратная связь.</p><span class="muted">Сервис · 29 октября 2026</span></li><li><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/why-questionnaire/">Зачем мы предлагаем пройти анкету перед началом работы с сервисом?</a><p>О добровольной анкете и принципах сервиса «Договорились».</p><span class="muted">Экосистема · 20 декабря 2026</span></li></ul></main></body></html>
+html,body{margin:0;min-height:100%;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.knowledge-header{grid-template-columns:auto 1fr auto}
+.knowledge-header-actions{display:flex;align-items:center;gap:8px}
+.knowledge-pdf{min-height:42px;padding:10px 12px;border:1px solid #d7dce5;border-radius:8px;color:#455065;background:white;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.knowledge-card[hidden],.knowledge-empty[hidden],.knowledge-filters[hidden],.knowledge-search[hidden]{display:none!important}
+.knowledge-card small span{font-size:13px}
+.knowledge-card small svg{flex-shrink:0;margin-left:8px}
+.knowledge-search:focus-within,.knowledge-filters button:focus-visible,.knowledge-card:focus-visible,.knowledge-header a:focus-visible,.knowledge-pdf:focus-visible{outline:2px solid #25457a;outline-offset:3px}
+@media(max-width:760px){
+.knowledge-header{grid-template-columns:1fr auto;gap:8px;padding:10px 12px}
+.knowledge-header nav{grid-row:2;grid-column:1/-1;justify-content:flex-start;gap:14px}
+.knowledge-header nav a{font-size:13px}
+.knowledge-brand{min-width:0}
+.knowledge-brand strong{font-size:13px;line-height:1.2}
+.knowledge-brand span{flex:0 0 26px;width:26px;height:26px}
+.knowledge-start{min-height:38px;padding:8px 10px;font-size:13px;text-align:center}
+.knowledge-pdf{min-height:38px;padding:8px;font-size:12px}
+.knowledge-header-actions{gap:5px}
+.knowledge-hero{padding-top:46px}
+.knowledge-grid{grid-template-columns:1fr}
+.knowledge-card{min-height:190px}
+}
+@media(max-width:380px){.knowledge-header{grid-template-columns:1fr}.knowledge-header-actions{grid-row:3;grid-column:1/-1}.knowledge-header nav{grid-row:2}.knowledge-brand strong{font-size:15px}}
+@media print{.knowledge-page{background:#fff;overflow:visible}.knowledge-header{position:static;display:block;border:0}.knowledge-header nav,.knowledge-header-actions,.knowledge-search,.knowledge-filters{display:none!important}.knowledge-hero{padding:20px 0;text-align:left}.knowledge-hero h1{font-size:26px}.knowledge-catalog{padding:0}.knowledge-grid{grid-template-columns:1fr 1fr;gap:8px}.knowledge-card{min-height:0;break-inside:avoid;padding:12px}}
+</style></head><body>
+<main class="knowledge-page">
+<header class="knowledge-header">
+  <a class="knowledge-brand" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/ecosystem/" aria-label="Экосистема добросовестности"><span aria-hidden="true">A</span><strong>Экосистема добросовестности</strong></a>
+  <nav aria-label="Навигация базы знаний"><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/landing/">О сервисе</a><a href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/" aria-current="page">База знаний</a></nav>
+  <div class="knowledge-header-actions"><a class="knowledge-start" href="https://ai-arbitr.online/">Начать работу</a><button class="knowledge-pdf" type="button" onclick="window.print()">Скачать PDF</button></div>
+</header>
+<section class="knowledge-hero">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M3 18V4c4-1 7 0 9 3 2-3 5-4 9-3v14c-4-1-7 0-9 3-2-3-5-4-9-3Z"/></svg>
+  <span>База знаний</span>
+  <h1>Договорённости и защита права</h1>
+  <p>Как договориться, оформить условия, разрешить разногласия и защитить свои права.</p>
+  <label class="knowledge-search" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="knowledge-search" placeholder="Найти ответ" aria-label="Найти ответ"></label>
+</section>
+<section class="knowledge-catalog">
+  <div class="knowledge-filters" aria-label="Категории статей" hidden><button type="button" class="active" aria-pressed="true" data-category="Все">Все</button><button type="button" aria-pressed="false" data-category="Договоры">Договоры</button><button type="button" aria-pressed="false" data-category="Экосистема">Экосистема</button><button type="button" aria-pressed="false" data-category="Работа с ИИ">Работа с ИИ</button><button type="button" aria-pressed="false" data-category="Договор">Договор</button><button type="button" aria-pressed="false" data-category="Согласование">Согласование</button><button type="button" aria-pressed="false" data-category="Подписание">Подписание</button><button type="button" aria-pressed="false" data-category="Право">Право</button><button type="button" aria-pressed="false" data-category="Спор">Спор</button><button type="button" aria-pressed="false" data-category="Документы">Документы</button><button type="button" aria-pressed="false" data-category="Безопасность">Безопасность</button><button type="button" aria-pressed="false" data-category="Сервис">Сервис</button><button type="button" aria-pressed="false" data-category="Не договорились">Не договорились</button></div>
+  <p class="knowledge-count" aria-live="polite">Материалов: 18</p>
+  <div class="knowledge-grid">
+<a class="knowledge-card" data-category="Договоры" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/market-contract-self-employed/"><span>Договоры</span><h2>Реальная потребность рынка: типовой договор для самозанятого</h2><p>Реальный запрос с Профи.ру: нужен не один документ, а договор для каждой новой сделки и сопровождение исполнения.</p><small><span>3 минуты · 30 октября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Экосистема" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/ecosystem-philosophy/"><span>Экосистема</span><h2>Экосистема добросовестности</h2><p>Каталог сервисов и планы развития</p><small><span>2 минуты · 24 октября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Экосистема" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/contract-lifecycle/"><span>Экосистема</span><h2>Как выглядит жизненный цикл договора</h2><p>От первоначальной договорённости до исполнения, урегулирования разногласий или прекращения обязательств.</p><small><span>3 минуты · 13 ноября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Работа с ИИ" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/ai-model-status-indicator/"><span>Работа с ИИ</span><h2>Что означают цвета индикатора нейросети?</h2><p>Серый — проверка связи, зелёный — модель доступна, жёлтый — ошибка связи или недоступность модели.</p><small><span>1 минута · 24 октября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Договор" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/how-contract-generation-works/"><span>Договор</span><h2>Как нейросеть составляет договор в «Договорились»</h2><p>От описания сделки обычными словами до проекта условий, который стороны могут изменить и согласовать.</p><small><span>4 минуты · 17 сентября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Договор" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/contract-balance/"><span>Договор</span><h2>Как проверить, что договор сбалансирован</h2><p>Почему в проект не должны попадать скрытые ловушки и как самостоятельно проверить результат.</p><small><span>5 минут · 17 сентября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Согласование" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/contract-approval/"><span>Согласование</span><h2>Как проходит согласование договора</h2><p>Что видят первая и вторая стороны и когда проект превращается в финальный договор.</p><small><span>4 минуты · 17 сентября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Подписание" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/electronic-signature/"><span>Подписание</span><h2>Как работает простая электронная подпись</h2><p>Что фиксирует сервис и при каких условиях электронное согласие имеет юридическое значение.</p><small><span>6 минут · 17 сентября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Право" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/legal-force/"><span>Право</span><h2>Имеет ли договор юридическую силу</h2><p>Как подтверждаются согласие сторон, подписание и содержание электронного договора.</p><small><span>5 минут · 17 сентября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Спор" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/dispute-resolution/"><span>Спор</span><h2>Как нейросеть помогает разобраться в споре</h2><p>Как стороны используют договор, историю исполнения и согласованную процедуру разрешения спора.</p><small><span>5 минут · 17 сентября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Спор" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/overdue-obligation/"><span>Спор</span><h2>Что происходит при просрочке</h2><p>Как учитывать просрочку, ответ другой стороны и условия конкретного договора.</p><small><span>4 минуты · 17 сентября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Документы" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/final-documents/"><span>Документы</span><h2>Что входит в финальный комплект документов</h2><p>Какие документы и сведения формируются после подписания договора.</p><small><span>4 минуты · 17 сентября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Безопасность" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/data-security/"><span>Безопасность</span><h2>Какие данные хранит сервис «Договорились»</h2><p>Какие сведения используются при входе, согласовании, подписании и хранении договора.</p><small><span>5 минут · 17 сентября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Сервис" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/free-access/"><span>Сервис</span><h2>Для кого бесплатен сервис «Договорились»</h2><p>Кому доступен бесплатный базовый сценарий и какие ограничения действуют.</p><small><span>4 минуты · 20 сентября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Экосистема" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/two-independent-services/"><span>Экосистема</span><h2>Чем отличаются «Договорились» и «Не договорились»</h2><p>Два самостоятельных сервиса на общей технологической основе.</p><small><span>2 минуты · 29 октября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Не договорились" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/rights-service-status/"><span>Не договорились</span><h2>Что уже умеет «Не договорились»</h2><p>Текущее состояние сервиса защиты права.</p><small><span>3 минуты · 29 октября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Сервис" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/model-switch-and-context/"><span>Сервис</span><h2>Что происходит при переключении нейросети</h2><p>YandexGPT, Qwen, сохранённая история и понятная обратная связь.</p><small><span>2 минуты · 29 октября 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+<a class="knowledge-card" data-category="Экосистема" href="https://avnamchuk-afk.github.io/ai-arbitr-dashboard/knowledge/why-questionnaire/"><span>Экосистема</span><h2>Зачем мы предлагаем пройти анкету перед началом работы с сервисом?</h2><p>О добровольной анкете и принципах сервиса «Договорились».</p><small><span>3 минуты · 20 декабря 2026</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small></a>
+  </div>
+  <div class="knowledge-empty" hidden>По этому запросу пока нет статьи.</div>
+</section>
+</main>
+<script>
+(() => {
+  const search = document.getElementById('knowledge-search');
+  const filters = document.querySelector('.knowledge-filters');
+  const buttons = [...filters.querySelectorAll('button')];
+  const cards = [...document.querySelectorAll('.knowledge-card')];
+  const counter = document.querySelector('.knowledge-count');
+  const empty = document.querySelector('.knowledge-empty');
+  let category = 'Все';
+  function update() {
+    const query = search.value.trim().toLowerCase();
+    let count = 0;
+    for (const card of cards) {
+      const matchesCategory = category === 'Все' || card.dataset.category === category;
+      const text = [card.dataset.category, card.querySelector('h2').textContent, card.querySelector('p').textContent].join(' ').toLowerCase();
+      const visible = matchesCategory && (!query || text.includes(query));
+      card.hidden = !visible;
+      if (visible) count++;
+    }
+    counter.textContent = 'Материалов: ' + count;
+    empty.hidden = count !== 0;
+  }
+  search.parentElement.hidden = false;
+  filters.hidden = false;
+  search.addEventListener('input', update);
+  filters.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button || !filters.contains(button)) return;
+    category = button.dataset.category;
+    for (const item of buttons) {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    }
+    update();
+  });
+})();
+</script>
+</body></html>

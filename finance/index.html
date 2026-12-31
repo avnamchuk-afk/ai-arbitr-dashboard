@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Деньги AI-Arbitr — финансовый дашборд</title>
+<meta name="description" content="Публичная сводка платежей и контроля расходов проекта AI-Arbitr по состоянию на 31 декабря 2026 года.">
+<style>
+:root{color-scheme:light;--bg:#f4f7fb;--fg:#142239;--soft:#516174;--line:#dfe6f0;--blue:#2763dc;--green:#167b65;--amber:#9a630a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1120px;padding:24px;margin:auto}a{color:var(--blue)}nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:32px}nav a{font-weight:600;text-decoration:none}
+h1{font-size:clamp(29px,5vw,47px);line-height:1.13;letter-spacing:-.03em;margin:8px 0 12px}h2{font-size:22px;margin:32px 0 14px}h3{margin:0 0 8px;font-size:16px}p{color:var(--soft);margin:8px 0 14px}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.1em;color:var(--green);text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:25px 0}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}.card strong{display:block;font-size:clamp(24px,3vw,34px);line-height:1.2;font-variant-numeric:tabular-nums;margin:8px 0}.card small,.muted{color:var(--soft)}.panel{margin-top:16px}
+.legend{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;color:var(--soft)}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.estimated{background:#9aa8bc}.paid{background:#2763dc}.prepay{background:#17a48a}
+.stack{display:flex;height:30px;width:100%;border-radius:8px;overflow:hidden;background:#e8edf5;margin:20px 0 12px}.stack>span{display:block}.stack .estimated{width:69.8%}.stack .paid{width:21.5%}.stack .prepay{width:8.7%}
+.month{display:grid;grid-template-columns:105px 1fr 110px;gap:12px;align-items:center;margin:15px 0;font-size:14px}.track{height:16px;background:#eef2f8;border-radius:4px;overflow:hidden}.track span{display:block;height:100%;background:#2763dc}.month strong{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}table{width:100%;border-collapse:collapse;min-width:690px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e8eef6;font-size:13px}tr:last-child td{border-bottom:0}td.amount{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.tag{display:inline-block;padding:3px 8px;background:#e8f4ef;border-radius:999px;color:#116447;font-size:12px;font-weight:700}.tag.advance{background:#e8efff;color:#28549e}.note{border-left:3px solid #d59a21;padding-left:14px;margin:20px 0}.small{font-size:13px}.foot{margin-top:45px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:700px){main{padding:16px}.cards{grid-template-columns:1fr}.card,.panel{padding:16px}.month{grid-template-columns:76px 1fr 95px;gap:7px}.scroll{margin:0 -4px}nav{gap:10px}}
+</style></head>
+<body><main>
+<nav aria-label="Навигация"><a href="../">← Готовность проекта</a><a href="../ecosystem/">Экосистема</a><span style="color:#64748b">/ Деньги проекта</span></nav>
+<header><div class="eyebrow">AI-Arbitr · открытый финансовый обзор</div><h1>Сколько стоит создавать «Договорились»</h1>
+<p>Контроль денежных затрат на разработку проекта. Данные на 31 декабря 2026 года. Суммы в рублях, сведения о платежах проверяются по предоставленным подтверждениям.</p></header>
+<section class="cards" aria-label="Финансовая сводка">
+<div class="card"><small>Ориентировочный денежный объём</small><strong>57 309 ₽</strong><small>40 000 ₽ начальной оценки + 17 309 ₽ последующих подтвержденных платежей. Это не бухгалтерская себестоимость.</small></div>
+<div class="card"><small>Подтверждено после начальной оценки</small><strong>17 309 ₽</strong><small>Пять операций с 24 октября по 30 декабря 2026 года.</small></div>
+<div class="card"><small>Из них пополнение Yandex Cloud</small><strong>5 000 ₽</strong><small>Оплата 30 декабря. Сумма зачисления на баланс не равна потреблённым услугам.</small></div>
+</section>
+<section class="panel"><h2 style="margin-top:0">Из чего складывается 57 309 ₽</h2>
+<div class="stack" role="img" aria-label="Начальная оценка 40 000 рублей; последующие платежи кроме последнего аванса 12 309 рублей; пополнение Яндекс Облака 5 000 рублей"><span class="estimated"></span><span class="paid"></span><span class="prepay"></span></div>
+<div class="legend"><span><i class="dot estimated"></i>Начальная оценка — 40 000 ₽</span><span><i class="dot paid"></i>Позднейшие платежи — 12 309 ₽</span><span><i class="dot prepay"></i>Пополнение Yandex Cloud — 5 000 ₽</span></div>
+<p class="small">Начальная сумма охватывает май — 20 октября 2026 года и пока не разложена на подтвержденные операции. Платежи Selectel 200 ₽ и Timeweb Cloud 5 780 ₽ за октябрь уже находятся внутри оценки и повторно не прибавляются.</p></section>
+<section class="panel"><h2 style="margin-top:0">Движение денег после начальной оценки</h2>
+<div class="month"><span>Октябрь</span><div class="track"><span style="width:6.94%"></span></div><strong>748 ₽</strong></div>
+<div class="month"><span>Ноябрь</span><div class="track"><span style="width:53.61%"></span></div><strong>5 780 ₽</strong></div>
+<div class="month"><span>Декабрь</span><div class="track"><span style="width:100%"></span></div><strong>10 781 ₽</strong></div>
+<p class="small">Диаграмма показывает даты платежей, а не даты признания расходов. Декабрь включает аванс Yandex Cloud.</p></section>
+<h2>Журнал подтвержденных операций</h2><div class="scroll" tabindex="0" role="region" aria-label="Журнал операций">
+<table><thead><tr><th>Дата</th><th>Поставщик</th><th>Назначение</th><th>Сумма</th><th>Статус учета</th></tr></thead><tbody>
+<tr><td>24.10.2026</td><td>StudyAI Plus</td><td>Подписка</td><td class="amount">199 ₽</td><td><span class="tag">Подтверждено</span></td></tr>
+<tr><td>31.10.2026</td><td>StudyAI Plus</td><td>Продление подписки</td><td class="amount">549 ₽</td><td><span class="tag">Подтверждено</span></td></tr>
+<tr><td>18.11.2026</td><td>Timeweb Cloud</td><td>Платформа и хостинг</td><td class="amount">5 780 ₽</td><td><span class="tag">Подтверждено</span></td></tr>
+<tr><td>19.12.2026</td><td>Timeweb Cloud</td><td>Оплата облачной инфраструктуры</td><td class="amount">5 781 ₽</td><td><span class="tag">Подтверждено</span></td></tr>
+<tr><td>30.12.2026</td><td>Yandex Cloud</td><td>Пополнение облачного баланса</td><td class="amount">5 000 ₽</td><td><span class="tag advance">Аванс</span></td></tr>
+</tbody></table></div>
+<div class="note"><strong>Что ещё требует сверки</strong><p>Первоначальные 40 000 ₽ — оценка владельца, а не сумма индивидуально сверенных чеков. Расходы из балансов облачных провайдеров, налоги и остатки средств не реконструируются из банковских пополнений. При появлении детализации суммы будут уточняться без двойного учета.</p></div>
+<section class="panel"><h2 style="margin-top:0">Как устроен контроль</h2><p>Первичный документ → запись в закрытом реестре → проверка на дубли → публикация обезличенной финансовой сводки. Платежи группируются по датам, а авансы отделяются от начислений поставщиков.</p>
+<p class="small">Источник: закрытый реестр <code>finance/project-budget.csv</code> проекта AI-Arbitr, снимок на 31.12.2026. Страница не соединена с банковским счетом и не обновляется автоматически. Первичные документы и банковские реквизиты публично не размещаются.</p></section>
+<footer class="foot"><a href="../">Дашборд готовности</a> · Финансовый обзор AI-Arbitr · Обновлено 31.12.2026</footer>
+</main></body></html>
